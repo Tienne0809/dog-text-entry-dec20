@@ -16,7 +16,10 @@ def main() -> None:
         output.write_text(LINE + "\n", encoding="utf-8")
     except OSError:
         pass
-    Path("entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    try:
+        Path("entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    except OSError:
+        pass
     print(LINE)
 
 
